@@ -1,23 +1,21 @@
-import { themes as prismThemes } from "prism-react-renderer";
+import { visualStudioDark, visualStudioLight } from "./src/prism/visualStudio";
 import type { Config } from "@docusaurus/types";
 import type * as Preset from "@docusaurus/preset-classic";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 
 const config: Config = {
-  title: "Graphics Programming Discord",
-  tagline:
-    "Articles, guides, tips and tricks from and for frogs and forgis of the graphics programming discord. This is what we do:",
+  title: "DevSH Graphics Programming",
   favicon: "img/favicon.ico",
 
   // Set the production url of your site here
-  url: "https://graphics-programming.org/",
+  url: "https://blog.devsh.eu",
   // Set the /<baseUrl>/ pathname under which your site is served
   // For GitHub pages deployment, it is often '/<projectName>/'
   baseUrl: '/blog/',
 
   // GitHub pages deployment config.
-  organizationName: "GraphicsProgramming",
+  organizationName: "Devsh-Graphics-Programming",
   projectName: "blog",
   deploymentBranch: "gh-pages",
   trailingSlash: false,
@@ -41,6 +39,23 @@ const config: Config = {
       crossorigin: "anonymous",
     },
   ],
+  plugins: [
+    // Lets a post import an HTML fragment as a string:
+    //   import example from './examples/example.html?raw';
+    // Used by the HLSL / SPIR-V examples (src/components/HlslSpirv).
+    function rawImportsPlugin() {
+      return {
+        name: "raw-imports",
+        configureWebpack() {
+          return {
+            module: {
+              rules: [{ resourceQuery: /raw/, type: "asset/source" }],
+            },
+          };
+        },
+      };
+    },
+  ],
   presets: [
     [
       "classic",
@@ -55,13 +70,16 @@ const config: Config = {
             xslt: true,
           },
           // Remove this to remove the "edit this page" links.
-          editUrl: "https://github.com/GraphicsProgramming/blog",
+          editUrl: "https://github.com/Devsh-Graphics-Programming/blog/edit/master/",
           // Useful options to enforce blogging best practices
           onInlineTags: 'warn',
           onInlineAuthors: 'warn',
           onUntruncatedBlogPosts: 'warn',
           routeBasePath: '/',
           blogSidebarCount: 'ALL',
+          // The first page lists every post grouped by year
+          // (see src/theme/BlogListPage), so it must not be paginated.
+          postsPerPage: 'ALL',
           remarkPlugins: [remarkMath],
           rehypePlugins: [rehypeKatex],
         },
@@ -76,10 +94,66 @@ const config: Config = {
   ],
 
   themeConfig: {
-    image: 'img/social-embed.png',
+    image: 'img/devsh-logo.png',
+    navbar: {
+      title: "DevSH Graphics Programming Blog",
+      logo: {
+        alt: "DevSH Graphics Programming logo",
+        src: "img/devsh-logo.png",
+      },
+      items: [
+        { to: "/authors", label: "Authors", position: "left" },
+        { to: "/archive", label: "Archive", position: "left" },
+        {
+          href: "https://github.com/Devsh-Graphics-Programming/Nabla",
+          label: "Nabla",
+          position: "right",
+        },
+        {
+          href: "https://github.com/Devsh-Graphics-Programming",
+          position: "right",
+          className: "navbar-github-link",
+          "aria-label": "DevSH Graphics Programming on GitHub",
+          title: "DevSH Graphics Programming on GitHub",
+        },
+        {
+          href: "https://www.devsh.eu/",
+          label: "devsh.eu",
+          position: "right",
+          className: "navbar-website-button",
+        },
+      ],
+    },
+    footer: {
+      style: "dark",
+      links: [
+        {
+          title: "Blog",
+          items: [
+            { label: "All posts", to: "/" },
+            { label: "Authors", to: "/authors" },
+            { label: "Archive", to: "/archive" },
+          ],
+        },
+        {
+          title: "DevSH Graphics Programming",
+          items: [
+            { label: "devsh.eu", href: "https://www.devsh.eu/" },
+            {
+              label: "GitHub",
+              href: "https://github.com/Devsh-Graphics-Programming",
+            },
+            {
+              label: "Nabla",
+              href: "https://github.com/Devsh-Graphics-Programming/Nabla",
+            },
+          ],
+        },
+      ],
+    },
     prism: {
-      theme: prismThemes.duotoneLight,
-      darkTheme: prismThemes.duotoneDark,
+      theme: visualStudioLight,
+      darkTheme: visualStudioDark,
       additionalLanguages: ["glsl"],
     },
   } satisfies Preset.ThemeConfig,
