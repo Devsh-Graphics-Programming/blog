@@ -1,6 +1,6 @@
 # blog
 
-The Graphics Programming Blog - A collection of technical articles, project posts and show cases.
+The DevSH Graphics Programming blog - A collection of technical articles, project posts and show cases.
 
 ## Things which work
 - You can create articles and project posts
